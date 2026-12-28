@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171513">
+  <meta name="description" content="A paper-and-pencil drawing party game. Describe a picture, draw from memory, and reveal the secret scoring criteria.">
+  <title>Fake Painter — Drawing Party Game</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <span class="eyebrow">OFFLINE PARTY GAME</span>
+      <span id="phase-label" aria-live="polite">Ready to Play</span>
+    </header>
+
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="seal">FAKE<br>PAINTER</div>
+        <p class="kicker">Describe It. Draw It. Did You Get It?</p>
+        <h1 id="home-title">Fake Painter</h1>
+        <p class="lead">One player describes a picture while everyone else draws. Reveal the secret criteria to see what made it onto the page.</p>
+        <div class="actions">
+          <button class="button primary" data-action="start">Start Game</button>
+          <button class="button ghost" data-action="rules">How to Play</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-rules" class="screen" aria-labelledby="rules-title">
+      <button class="back-button" data-action="home" aria-label="Back to home">← Back</button>
+      <div class="panel narrow">
+        <div class="section-heading"><span class="step">RULES</span><h2 id="rules-title">How to Play</h2></div>
+        <ol class="rules-list">
+          <li><b>Choose an Art Director</b><span>Pass the screen to the Art Director. Everyone else should look away.</span></li>
+          <li><b>Describe and Draw</b><span>The Art Director studies the picture and describes it while everyone else draws on paper. The picture stays hidden from the artists.</span></li>
+          <li><b>Race the Clock</b><span>Start the timer and keep describing until time runs out. You can choose a preset or set a custom time.</span></li>
+          <li><b>Reveal and Score</b><span>Show the original picture, then reveal the 10 secret criteria one at a time. Award 1 point whenever at least one artist included the detail.</span></li>
+        </ol>
+        <button class="button ghost full" data-action="home">Back to Home</button>
+      </div>
+    </section>
+
+    <section id="screen-prepare" class="screen" aria-labelledby="prepare-title">
+      <button class="back-button" data-action="home" aria-label="Back to home">← Back</button>
+      <div class="panel prepare">
+        <span class="step">STEP 01 / GET READY</span>
+        <div class="card-back" aria-hidden="true"><span>?</span></div>
+        <h2 id="prepare-title">Ready for the Next Card?</h2>
+        <p class="warning">Give the screen to this round’s Art Director. Everyone else, look away.</p>
+        <button class="button primary full" data-action="reveal-card">Draw a Card</button>
+      </div>
+    </section>
+
+    <section id="screen-draw" class="screen" aria-labelledby="draw-title">
+      <button class="back-button" data-action="home" aria-label="Back to home">← Back</button>
+      <div class="draw-layout">
+        <div class="section-heading"><span class="step">STEP 02 / DESCRIBE &amp; DRAW</span><h2 id="draw-title">Describe the Picture</h2></div>
+        <div class="art-card">
+          <img id="card-image" alt="Secret picture card">
+          <div id="art-cover" class="art-cover"><span>Picture Hidden</span><small>The picture appears when the timer starts.</small></div>
+        </div>
+        <div class="timer-wrap">
+          <div id="timer" class="timer" role="timer" aria-live="off">01:30</div>
+          <div class="timer-caption">TIME REMAINING</div>
+          <div class="time-settings" id="time-settings">
+            <span class="time-label">ROUND LENGTH</span>
+            <div class="preset-row">
+              <button class="time-preset" data-action="time-preset" data-time="60">60 sec</button>
+              <button class="time-preset selected" data-action="time-preset" data-time="90">90 sec</button>
+              <button class="time-preset" data-action="time-preset" data-time="120">120 sec</button>
+              <button class="time-preset" data-action="custom-time">Custom</button>
+            </div>
+            <div class="custom-time">
+              <label>Min <input id="custom-minutes" type="number" min="0" max="99" value="1" inputmode="numeric"></label>
+              <label>Sec <input id="custom-seconds" type="number" min="0" max="59" value="30" inputmode="numeric"></label>
+              <button class="time-preset" data-action="apply-custom">Apply</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button primary" data-action="toggle-timer" id="timer-toggle">Start</button>
+          <button class="button ghost" data-action="reset-timer">Reset</button>
+        </div>
+        <button id="to-score" class="button accent full hidden" data-action="score">Reveal the Picture &amp; Score</button>
+      </div>
+    </section>
+
+    <section id="screen-score" class="screen" aria-labelledby="score-title">
+      <button class="back-button" data-action="home" aria-label="Back to home">← Back</button>
+      <div class="score-layout">
+        <div class="score-head">
+          <div><span class="step">STEP 03 / REVEAL THE CRITERIA</span><h2 id="score-title">Score the Drawings</h2></div>
+          <div class="score-badge" aria-label="Current score"><span id="score-number">0</span><small>/ 10</small></div>
+        </div>
+        <div class="score-art"><img id="score-image" alt="Original picture card"><div class="stamp">ORIGINAL IMAGE</div></div>
+        <div class="criterion-card" aria-live="polite">
+          <div class="criterion-meta"><span id="criterion-count">Criterion 1 of 10</span><span class="hidden-label">SECRET CRITERION</span></div>
+          <p id="criterion-text">—</p>
+          <div class="criterion-actions">
+            <button class="button success" data-action="hit">At Least One Artist Got It</button>
+            <button class="button muted" data-action="miss">No One Got It</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" aria-labelledby="result-title">
+      <button class="back-button" data-action="home" aria-label="Back to home">← Back</button>
+      <div class="panel result">
+        <span class="step">ROUND COMPLETE</span>
+        <div class="result-icon" aria-hidden="true">✦</div>
+        <p class="kicker">ART DIRECTOR’S SCORE</p>
+        <h2 id="result-title" class="visually-hidden">Round results</h2>
+        <div class="final-score"><span id="final-score">0</span><small>/ 10</small></div>
+        <p id="result-copy">Your masterpiece has made its mark.</p>
+        <div class="actions">
+          <button class="button primary" data-action="again">Draw Another Card</button>
+          <button class="button ghost" data-action="home">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="app-error" class="app-error hidden" role="alert">The card deck could not be loaded. Please refresh the page and try again.</p>
+  </main>
+  <script src="data/cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
